@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Maanya Umesh — Professional Portfolio</title>
+    <style>
+        /* Modern Cyber-Minimalist Theme Styling */
+        :root {
+            --bg-color: #0f172a;
+            --text-primary: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-aqua: #38bdf8;
+            --accent-green: #34d399;
+            --card-bg: #1e293b;
+            --table-border: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header / Profile Portrait Component */
+        header {
+            text-align: center;
+            padding: 60px 0 40px;
+            border-bottom: 1px solid var(--table-border);
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-aqua);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: var(--card-bg); /* Fallback placeholder */
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0 0 10px 0;
+            color: var(--text-primary);
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--accent-aqua);
+            margin-top: 0;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 40px 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            border-left: 4px solid var(--accent-green);
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--accent-aqua);
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin: 0 0 20px 0;
+        }
+
+        /* Interactive Filter Control Layout */
+        .filter-container {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        select {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--accent-aqua);
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* 2-Column Asymmetric Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 3px solid var(--accent-aqua);
+        }
+
+        /* Structured Tables Architecture */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--table-border);
+            font-size: 1rem;
+        }
+
+        th {
+            background-color: rgba(56, 189, 248, 0.08);
+            color: var(--accent-aqua);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight-cell {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Core Timeline Layout */
+        .timeline {
+            border-left: 2px solid var(--table-border);
+            padding-left: 25px;
+            margin-left: 10px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Unordered Lists for Hobbies / Skills */
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skill-list li {
+            margin-bottom: 18px;
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .hobby-item {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid var(--table-border);
+            font-weight: 500;
+        }
+
+        .hobby-item:hover {
+            border-color: var(--accent-aqua);
+            background-color: rgba(56, 189, 248, 0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header / Profile Portrait Component -->
+        <header>
+            <!-- Profile portrait placeholder linked from cloud server infrastructure -->
+            <img class="profile-img" src="https://lh3.googleusercontent.com/d/169Dk_fD79YgWly8fQpMepXUv85DscyV7" alt="Sai Maanya Umesh Portrait">
+            <h1>SAI MAANYA UMESH</h1>
+            <p class="subtitle">Electronics & Communication Engineering Student</p>
+        </header>
+
+        <!-- Interactive Document Control Panel (Dropdowns) -->
+        <section>
+            <h2>Interactive View Optimization</h2>
+            <p>Modify display variables below to shift core presentation environments inside your web portfolio console.</p>
+            
+            <div class="filter-container">
+                <label for="project-view">Focus Domain:</label>
+                <select id="project-view" name="project-view">
+                    <option value="all">Full Engineering Profile</option>
+                    <option value="hardware">Hardware & Circuits Focus</option>
+                    <option value="software">Programming Domain</option>
+                </select>
+
+                <label for="timeline-sort">Chronology:</label>
+                <select id="timeline-sort" name="timeline-sort">
+                    <option value="desc">Most Recent Academic Milestones</option>
+                    <option value="asc">Historical Foundation</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Main Body Asymmetric Matrix Blocks -->
+        <div class="grid-2">
+            
+            <!-- Technical Skill Matrices Module -->
+            <section class="card">
+                <h2>Technical Skill Matrices</h2>
+                <ul class="skill-list">
+                    <li>
+                        <h3>Programming Languages</h3>
+                        <p>Highly proficient foundational development utilizing <strong>C</strong>.</p>
+                    </li>
+                    <li>
+                        <h3>Circuit Simulation & Tools</h3>
+                        <p>Architecting and testing virtual logic schematics inside <strong>Multisim</strong> and <strong>Tinkercad</strong> environments.</p>
+                    </li>
+                    <li>
+                        <h3>Hardware Fundamentals</h3>
+                        <p>Hands-on breadboarding architectures and precise parameter validation using <strong>Digital Multimeters (DMM)</strong>.</p>
+                    </li>
+                    <li>
+                        <h3>Core Engineering Concepts</h3>
+                        <p>Deep academic comprehension of foundational <strong>Basic Circuit Theory</strong> and <strong>Digital Electronics</strong> principles.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Soft Skill Breakdown Module (Structured Table Element) -->
+            <section class="card">
+                <h2>Professional Soft Skills</h2>
+                <p>Core interpersonal strengths supporting collaborative design pipelines and rapid problem execution.</p>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Core Competency</th>
+                                <th>Operational Execution Strength</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight-cell">Communication</td>
+                                <td>Articulating technical architectural specifications transparently within cross-functional teams.</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-cell">Quick Thinker</td>
+                                <td>Rapid diagnostic analysis and swift mitigation when debugging runtime anomalies or circuit constraints.</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-cell">Adaptability</td>
+                                <td>seamlessly transitioning across differing software ideation tools, hardware testbeds, and team workflows.</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-cell">Problem Solving</td>
+                                <td>Deconstructing complex structural electronics challenges logically from baseline equations up.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Academic Chronicles Timeline Module -->
+        <section>
+            <h2>Educational Milestones</h2>
+            <p>Chronological roadmap of formal academic tracking, research foundations, and institutional alignments.</p>
+            
+            <div class="timeline">
+                <!-- Academic Event 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">June 2025 – Present</div>
+                    <h3>Bachelor of Engineering (B.E.) — Electronics and Communication Engineering</h3>
+                    <p><strong>Sai Vidya Institute of Technology</strong> | Bangalore, India</p>
+                    <p>Actively pursuing deep specialized research frameworks across solid-state devices, embedded signal logic, and electronic systems integration.</p>
+                </div>
+
+                <!-- Academic Event 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">June 2024 – June 2025</div>
+                    <h3>2nd PUC (PCMB — Physics, Chemistry, Mathematics, Biology)</h3>
+                    <p><strong>Taproot College</strong> | Bangalore, India</p>
+                    <p>Solidified structural analytical capacities across differential calculations, classic kinematics, and foundational chemical laws.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies & Extracurricular Ecosystem Module -->
+        <section>
+            <h2>Personal Interests & Hobbies</h2>
+            <p>Creative activities and cognitive outlets that enrich logical balance and focus out-of-office hours.</p>
+            
+            <div class="hobby-grid">
+                <div class="hobby-item">🎸 Playing Guitar</div>
+                <div class="hobby-item">🎨 Painting</div>
+                <div class="hobby-item">✏️ Drawing</div>
+                <div class="hobby-item">📚 Reading Literature</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
